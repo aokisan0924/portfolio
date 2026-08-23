@@ -12,7 +12,7 @@ const space = Space_Grotesk({
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
-  weight: ["400", "500", "600"],
+  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
@@ -26,15 +26,19 @@ const jetbrains = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "Jeffrae A. Sapla — Full-Stack Web Developer",
   description:
-    "Full-stack web developer building cooperative management, payroll, and inventory systems with Laravel, React, and Inertia.js.",
-  metadataBase: new URL("https://jeffraesapla.dev"),
-  openGraph: {
-    title: "Jeffrae A. Sapla — Full-Stack Web Developer",
-    description:
-      "Full-stack web developer building cooperative management, payroll, and inventory systems with Laravel, React, and Inertia.js.",
-    type: "website",
-  },
+    "Full-stack web developer building reliable business systems with Laravel, React, and Inertia.js.",
 };
+
+const themeScript = `
+(function () {
+  try {
+    var stored = localStorage.getItem("portfolio-theme");
+    var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    var dark = stored ? stored === "dark" : prefersDark;
+    document.documentElement.classList.toggle("dark", dark);
+  } catch (_) {}
+})();
+`;
 
 export default function RootLayout({
   children,
@@ -42,7 +46,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body
         className={`${space.variable} ${inter.variable} ${jetbrains.variable} font-body bg-bg text-text antialiased`}
       >

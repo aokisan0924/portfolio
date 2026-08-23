@@ -1,135 +1,121 @@
 "use client";
 
-import { motion } from "framer-motion";
 import Image from "next/image";
-import StatusRing from "./StatusRing";
+import { motion } from "framer-motion";
 
-const metrics = [
-  { label: "Systems shipped", value: "04" },
-  { label: "In production", value: "03" },
-  { label: "Uptime focus", value: "24/7" },
-  { label: "Stack", value: "LARAVEL + REACT" },
+const stats = [
+  ["4+", "Systems shipped"],
+  ["3", "Production systems"],
+  ["24/7", "Reliability mindset"],
 ];
 
 export default function Hero() {
   return (
-    <section
-      id="top"
-      className="relative overflow-hidden grid-bg border-b border-edge"
-    >
-      {/* ambient glow */}
-      <div className="pointer-events-none absolute inset-0 bg-radial-glow" />
-      <motion.div
-        aria-hidden="true"
-        animate={{ opacity: [0.15, 0.3, 0.15] }}
-        transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-        className="pointer-events-none absolute -top-40 left-1/3 h-96 w-96 rounded-full bg-cyan/20 blur-[120px]"
-      />
+    <section id="top" className="relative overflow-hidden border-b border-border">
+      <div className="absolute inset-0 soft-grid opacity-40" />
+      <div className="absolute inset-0 bg-hero-light" />
 
-      <div className="relative max-w-6xl mx-auto px-6 sm:px-10 pt-20 pb-24 sm:pt-28 sm:pb-32 grid lg:grid-cols-[1fr_auto] gap-14 items-center">
+      <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-4 py-20 sm:px-8 sm:py-28 lg:grid-cols-[1.15fr_0.85fr] lg:py-32">
         <div>
-          <StatusRing className="mb-7" />
-
-          <motion.p
-            initial={{ opacity: 0, y: 10 }}
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="font-mono text-xs sm:text-sm uppercase tracking-[0.3em] text-cyan mb-4"
+            transition={{ duration: 0.45 }}
+            className="mb-6 inline-flex items-center gap-2 rounded-full border border-border bg-surface/70 px-3 py-1.5 text-xs font-medium text-muted backdrop-blur"
           >
-            Cauayan City, Isabela, PH
-          </motion.p>
+            <span className="h-2 w-2 rounded-full bg-success" />
+            Available for select opportunities
+          </motion.div>
 
           <motion.h1
-            initial={{ opacity: 0, y: 18 }}
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.05 }}
-            className="font-display font-bold leading-[0.95] text-[13vw] sm:text-6xl lg:text-7xl xl:text-[5rem] tracking-tight"
+            transition={{ duration: 0.55, delay: 0.04 }}
+            className="max-w-4xl font-display text-5xl font-bold leading-[0.98] tracking-[-0.04em] sm:text-6xl lg:text-7xl"
           >
-            Jeffrae A.{" "}
-            <span className="bg-gradient-to-r from-cyan to-violet bg-clip-text text-transparent">
-              Sapla
-            </span>
+            I build reliable
+            <span className="gradient-text"> digital systems </span>
+            for real operations.
           </motion.h1>
 
           <motion.p
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.15 }}
-            className="mt-8 max-w-xl text-lg sm:text-xl text-muted leading-relaxed"
+            transition={{ duration: 0.55, delay: 0.12 }}
+            className="mt-6 max-w-2xl text-base leading-7 text-muted sm:text-lg"
           >
-            Full-stack web developer engineering the core systems
-            cooperatives run on — loan ledgers, payroll, POS, member
-            portals. Laravel backend, React frontend, built for accuracy
-            at scale.
+            Full-stack developer focused on business-critical platforms,
+            internal tools, payroll, inventory, member portals, and workflows
+            built with Laravel, React, Inertia.js, and MySQL.
           </motion.p>
 
           <motion.div
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.25 }}
-            className="mt-10 flex flex-wrap gap-3"
+            transition={{ duration: 0.55, delay: 0.18 }}
+            className="mt-8 flex flex-col gap-3 sm:flex-row"
           >
             <a
-              href="#entries"
-              className="font-mono text-xs uppercase tracking-[0.15em] bg-cyan text-bg px-5 py-3 rounded-full hover:shadow-glow transition-shadow focus-ring"
+              href="#projects"
+              className="focus-ring inline-flex items-center justify-center rounded-full bg-text px-5 py-3 text-sm font-semibold text-bg transition hover:-translate-y-0.5"
             >
-              View systems →
+              View selected work
             </a>
 
             <a
               href="https://github.com/aokisan0924"
               target="_blank"
               rel="noopener noreferrer"
-              className="font-mono text-xs uppercase tracking-[0.15em] border border-edge text-text px-5 py-3 rounded-full hover:border-cyan/60 hover:text-cyan transition-colors focus-ring"
+              className="focus-ring inline-flex items-center justify-center rounded-full border border-border bg-surface/75 px-5 py-3 text-sm font-semibold text-text backdrop-blur transition hover:-translate-y-0.5 hover:border-primary/40"
             >
               GitHub ↗
             </a>
           </motion.div>
 
-          <motion.dl
+          <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 0.6, delay: 0.4 }}
-            className="mt-14 grid grid-cols-2 sm:grid-cols-4 gap-6 max-w-xl border-t border-edge pt-6 font-mono text-xs uppercase tracking-wide"
+            transition={{ delay: 0.26, duration: 0.6 }}
+            className="mt-10 grid max-w-2xl grid-cols-3 gap-3"
           >
-            {metrics.map((m) => (
-              <div key={m.label}>
-                <dt className="text-muted">{m.label}</dt>
-                <dd className="mt-1 text-cyan">{m.value}</dd>
+            {stats.map(([value, label]) => (
+              <div
+                key={label}
+                className="rounded-2xl border border-border bg-surface/60 p-4 backdrop-blur"
+              >
+                <div className="font-display text-xl font-semibold sm:text-2xl">
+                  {value}
+                </div>
+                <div className="mt-1 text-xs leading-5 text-muted">{label}</div>
               </div>
             ))}
-          </motion.dl>
+          </motion.div>
         </div>
 
-        {/* Photo — HUD-framed ID panel */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.9, y: 10 }}
+          initial={{ opacity: 0, scale: 0.96, y: 12 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
-          transition={{ type: "spring", stiffness: 110, damping: 16, delay: 0.3 }}
-          className="justify-self-center lg:justify-self-end"
+          transition={{ duration: 0.65, delay: 0.15 }}
+          className="mx-auto w-full max-w-md"
         >
-          <div className="hud-frame relative w-56 sm:w-64 rounded-2xl border border-edge bg-panel/60 backdrop-blur-sm p-4 shadow-glow">
-            <span className="hud-corner-tr" />
-            <span className="hud-corner-bl" />
+          <div className="card relative overflow-hidden rounded-[2rem] p-3">
+            <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-primary/10 to-transparent" />
 
-            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-xl bg-panel2 border border-edge">
-              {/* Drop your headshot at /public/profile.jpg — this fills automatically */}
+            <div className="relative aspect-[4/5] overflow-hidden rounded-[1.4rem] bg-surface2">
               <Image
                 src="/profile.jpeg"
                 alt="Jeffrae A. Sapla"
                 fill
-                sizes="256px"
-                className="object-cover"
                 priority
+                sizes="(max-width: 1024px) 90vw, 420px"
+                className="object-cover"
               />
-            </div>
-
-            <div className="mt-3 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em] text-muted">
-              <span>ID · JAS-01</span>
-              <span className="flex items-center gap-1.5 text-mint">
-                <span className="status-dot h-1.5 w-1.5 rounded-full bg-mint" />
-                verified
-              </span>
+              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/45 via-black/5 to-transparent p-5 pt-20 text-white">
+                <p className="text-sm font-medium">Jeffrae A. Sapla</p>
+                <p className="mt-1 text-xs text-white/75">
+                  Full-stack Web Developer · Cauayan City, Isabela
+                </p>
+              </div>
             </div>
           </div>
         </motion.div>

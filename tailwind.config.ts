@@ -1,6 +1,10 @@
 import type { Config } from "tailwindcss";
 
+const withOpacity = (variable: string) =>
+  `rgb(var(${variable}) / <alpha-value>)`;
+
 const config: Config = {
+  darkMode: "class",
   content: [
     "./app/**/*.{ts,tsx}",
     "./components/**/*.{ts,tsx}",
@@ -8,34 +12,29 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        bg: "#06080D",
-        panel: "#0E1424",
-        panel2: "#121A30",
-        edge: "#1E2A45",
-        text: "#E8ECF4",
-        muted: "#8993A8",
-        cyan: "#2DE2E6",
-        violet: "#7C5CFF",
-        mint: "#34F5A0",
-        amber: "#FFB020",
+        bg: withOpacity("--bg"),
+        surface: withOpacity("--surface"),
+        surface2: withOpacity("--surface-2"),
+        border: withOpacity("--border"),
+        text: withOpacity("--text"),
+        muted: withOpacity("--muted"),
+        primary: withOpacity("--primary"),
+        accent: withOpacity("--accent"),
+        success: withOpacity("--success"),
       },
       fontFamily: {
         display: ["var(--font-space)", "sans-serif"],
         body: ["var(--font-inter)", "sans-serif"],
         mono: ["var(--font-jetbrains)", "monospace"],
       },
-      backgroundImage: {
-        "grid-lines":
-          "linear-gradient(to right, rgba(45,226,230,0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(45,226,230,0.06) 1px, transparent 1px)",
-        "radial-glow":
-          "radial-gradient(circle at 50% 0%, rgba(124,92,255,0.25), transparent 60%)",
-      },
-      backgroundSize: {
-        grid: "48px 48px",
-      },
       boxShadow: {
-        glow: "0 0 0 1px rgba(45,226,230,0.15), 0 0 40px rgba(45,226,230,0.08)",
-        "glow-violet": "0 0 0 1px rgba(124,92,255,0.2), 0 0 40px rgba(124,92,255,0.12)",
+        card: "0 14px 40px rgb(15 23 42 / 0.08)",
+        "card-dark": "0 20px 50px rgb(0 0 0 / 0.22)",
+        glow: "0 0 50px rgb(var(--primary) / 0.18)",
+      },
+      backgroundImage: {
+        "hero-light":
+          "radial-gradient(circle at 20% 10%, rgb(var(--primary) / 0.16), transparent 32%), radial-gradient(circle at 80% 20%, rgb(var(--accent) / 0.13), transparent 35%)",
       },
     },
   },

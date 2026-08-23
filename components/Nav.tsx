@@ -1,43 +1,103 @@
 "use client";
 
+import { useState } from "react";
+import ThemeToggle from "./ThemeToggle";
+
 const links = [
-  { href: "#entries", label: "Systems" },
-  { href: "#record", label: "Record" },
+  { href: "#projects", label: "Projects" },
+  { href: "#experience", label: "Experience" },
   { href: "#stack", label: "Stack" },
   { href: "#contact", label: "Contact" },
 ];
 
 export default function Nav() {
+  const [open, setOpen] = useState(false);
+
   return (
-    <header className="sticky top-0 z-50 backdrop-blur-md bg-bg/80 border-b border-edge">
-      <nav className="max-w-6xl mx-auto px-6 sm:px-10 h-16 flex items-center justify-between">
+    <header className="sticky top-0 z-50 border-b border-border/70 bg-bg/75 backdrop-blur-xl">
+      <nav className="mx-auto flex min-h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-8">
         <a
           href="#top"
-          className="font-mono text-xs tracking-[0.25em] uppercase text-muted folio-number focus-ring hover:text-cyan transition-colors"
+          className="focus-ring flex items-center gap-2 font-display text-sm font-semibold tracking-tight text-text"
         >
-          console://jas
+          <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-text text-bg">
+            JS
+          </span>
+          <span className="hidden xs:inline">Jeffrae Sapla</span>
         </a>
 
-        <ul className="hidden sm:flex items-center gap-8 font-mono text-xs uppercase tracking-[0.15em]">
-          {links.map((l) => (
-            <li key={l.href}>
+        <ul className="hidden items-center gap-6 text-sm text-muted md:flex">
+          {links.map((link) => (
+            <li key={link.href}>
               <a
-                href={l.href}
-                className="relative text-text/80 hover:text-cyan transition-colors focus-ring after:absolute after:-bottom-1 after:left-0 after:h-[2px] after:w-0 after:bg-cyan after:transition-all hover:after:w-full"
+                href={link.href}
+                className="focus-ring transition hover:text-text"
               >
-                {l.label}
+                {link.label}
               </a>
             </li>
           ))}
         </ul>
 
-        <a
-          href="mailto:jeffraesapla24@gmail.com"
-          className="font-mono text-xs uppercase tracking-[0.15em] border border-edge px-3 py-1.5 rounded-full hover:border-cyan/60 hover:text-cyan transition-colors focus-ring"
-        >
-          Say hello
-        </a>
+        <div className="flex items-center gap-2">
+          <ThemeToggle />
+
+          <a
+            href="mailto:jeffraesapla24@gmail.com"
+            className="focus-ring hidden rounded-full bg-text px-4 py-2 text-sm font-medium text-bg transition hover:-translate-y-0.5 sm:inline-flex"
+          >
+            Let&apos;s talk
+          </a>
+
+          <button
+            type="button"
+            aria-label="Toggle menu"
+            aria-expanded={open}
+            onClick={() => setOpen((v) => !v)}
+            className="focus-ring inline-flex h-10 w-10 items-center justify-center rounded-full border border-border bg-surface/80 md:hidden"
+          >
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+            >
+              {open ? (
+                <>
+                  <line x1="6" y1="6" x2="18" y2="18" />
+                  <line x1="18" y1="6" x2="6" y2="18" />
+                </>
+              ) : (
+                <>
+                  <line x1="5" y1="8" x2="19" y2="8" />
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <line x1="5" y1="16" x2="19" y2="16" />
+                </>
+              )}
+            </svg>
+          </button>
+        </div>
       </nav>
+
+      {open && (
+        <div className="border-t border-border bg-bg/95 px-4 py-4 backdrop-blur-xl md:hidden">
+          <div className="mx-auto grid max-w-6xl gap-1">
+            {links.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                onClick={() => setOpen(false)}
+                className="rounded-xl px-3 py-3 text-sm text-muted transition hover:bg-surface hover:text-text"
+              >
+                {link.label}
+              </a>
+            ))}
+          </div>
+        </div>
+      )}
     </header>
   );
 }

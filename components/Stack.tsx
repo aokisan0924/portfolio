@@ -1,54 +1,65 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { SectionHeading } from "./Projects";
+import { SectionHeader } from "./Projects";
 
-const groups = [
+const stack = [
   {
-    label: "Frontend",
-    items: ["React", "Inertia.js", "Tailwind CSS", "TypeScript", "JavaScript"],
+    title: "Frontend",
+    items: ["React", "Inertia.js", "TypeScript", "JavaScript", "Tailwind CSS"],
   },
   {
-    label: "Backend",
+    title: "Backend",
     items: ["Laravel", "PHP", "MySQL", "REST APIs"],
   },
   {
-    label: "Payments & Integrations",
-    items: ["PayMongo", "GCash", "Real-time notifications"],
+    title: "Integrations",
+    items: ["PayMongo", "GCash", "Realtime notifications"],
   },
   {
-    label: "Tooling",
-    items: ["Git & GitHub", "Vercel", "Offline-first UX"],
+    title: "Tooling",
+    items: ["Git", "GitHub", "Vercel", "Offline-first UX"],
+  },
+  {
+    title: "AI-assisted development",
+    items: ["ChatGPT", "OpenAI Codex", "Claude Code"],
   },
 ];
 
 export default function Stack() {
   return (
-    <section id="stack" className="max-w-6xl mx-auto px-6 sm:px-10 py-24">
-      <SectionHeading eyebrow="Stack" title="Runtime dependencies" />
+    <section id="stack" className="mx-auto max-w-6xl px-4 py-20 sm:px-8 sm:py-28">
+      <SectionHeader
+        eyebrow="Stack"
+        title="A practical full-stack toolkit"
+        copy="Tools I use to ship maintainable systems quickly, with a strong preference for simple architecture and dependable workflows."
+      />
 
-      <div className="mt-12 grid sm:grid-cols-2 gap-x-12 gap-y-10">
-        {groups.map((g, gi) => (
-          <div key={g.label}>
-            <p className="font-mono text-xs uppercase tracking-[0.25em] text-muted mb-4">
-              {g.label}
-            </p>
-            <div className="flex flex-wrap gap-3">
-              {g.items.map((item, i) => (
-                <motion.span
+      <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {stack.map((group, index) => (
+          <motion.div
+            key={group.title}
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: index * 0.05 }}
+            className="card rounded-[1.5rem] p-5"
+          >
+            <h3 className="font-display text-lg font-semibold">
+              {group.title}
+            </h3>
+
+            <div className="mt-4 flex flex-wrap gap-2">
+              {group.items.map((item) => (
+                <span
                   key={item}
-                  initial={{ opacity: 0, y: 8 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-40px" }}
-                  transition={{ duration: 0.35, delay: (gi * 5 + i) * 0.03 }}
-                  whileHover={{ borderColor: "rgba(45,226,230,0.6)", color: "#2DE2E6" }}
-                  className="font-mono text-xs sm:text-sm uppercase tracking-wide border border-edge text-text/80 px-3.5 py-2 rounded-md bg-panel/40"
+                  className="rounded-full bg-surface2 px-3 py-1.5 text-xs font-medium text-muted"
                 >
                   {item}
-                </motion.span>
+                </span>
               ))}
             </div>
-          </div>
+          </motion.div>
         ))}
       </div>
     </section>

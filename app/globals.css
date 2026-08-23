@@ -2,91 +2,140 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  color-scheme: light;
+
+  --bg: 247 249 252;
+  --surface: 255 255 255;
+  --surface-2: 241 245 249;
+  --border: 219 226 236;
+  --text: 15 23 42;
+  --muted: 100 116 139;
+  --primary: 37 99 235;
+  --accent: 124 58 237;
+  --success: 16 185 129;
+}
+
+.dark {
+  color-scheme: dark;
+
+  --bg: 10 14 22;
+  --surface: 17 24 39;
+  --surface-2: 23 32 51;
+  --border: 45 55 72;
+  --text: 241 245 249;
+  --muted: 148 163 184;
+  --primary: 96 165 250;
+  --accent: 167 139 250;
+  --success: 52 211 153;
+}
+
 * {
   box-sizing: border-box;
 }
 
 html {
   scroll-behavior: smooth;
+  background: rgb(var(--bg));
 }
 
 body {
-  background-color: #06080D;
-  color: #E8ECF4;
+  min-height: 100vh;
+  overflow-x: hidden;
+  color: rgb(var(--text));
+  background:
+    radial-gradient(circle at 15% -10%, rgb(var(--primary) / 0.10), transparent 28rem),
+    radial-gradient(circle at 85% 0%, rgb(var(--accent) / 0.08), transparent 30rem),
+    rgb(var(--bg));
+  transition: background-color 220ms ease, color 220ms ease;
 }
 
 ::selection {
-  background-color: #2DE2E6;
-  color: #06080D;
+  background: rgb(var(--primary));
+  color: white;
 }
 
-.grid-bg {
+.glass {
+  background: rgb(var(--surface) / 0.76);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.card {
+  background: rgb(var(--surface) / 0.9);
+  border: 1px solid rgb(var(--border));
+  box-shadow: 0 14px 40px rgb(15 23 42 / 0.06);
+}
+
+.dark .card {
+  box-shadow: 0 18px 48px rgb(0 0 0 / 0.20);
+}
+
+.soft-grid {
   background-image:
-    linear-gradient(to right, rgba(45,226,230,0.07) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(45,226,230,0.07) 1px, transparent 1px);
-  background-size: 48px 48px;
-  background-position: center top;
+    linear-gradient(to right, rgb(var(--border) / 0.35) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(var(--border) / 0.35) 1px, transparent 1px);
+  background-size: 40px 40px;
 }
 
-.folio-number {
-  font-variant-numeric: tabular-nums;
-}
-
-/* HUD corner brackets — the site's signature framing device */
-.hud-frame {
+.noise {
   position: relative;
 }
-.hud-frame::before,
-.hud-frame::after,
-.hud-frame > .hud-corner-tr,
-.hud-frame > .hud-corner-bl {
+
+.noise::after {
   content: "";
   position: absolute;
-  width: 14px;
-  height: 14px;
-  border-color: #2DE2E6;
-  opacity: 0.9;
+  inset: 0;
   pointer-events: none;
-}
-.hud-frame::before {
-  top: -1px;
-  left: -1px;
-  border-top: 2px solid;
-  border-left: 2px solid;
-}
-.hud-frame::after {
-  bottom: -1px;
-  right: -1px;
-  border-bottom: 2px solid;
-  border-right: 2px solid;
-}
-.hud-frame > .hud-corner-tr {
-  top: -1px;
-  right: -1px;
-  border-top: 2px solid #2DE2E6;
-  border-right: 2px solid #2DE2E6;
-}
-.hud-frame > .hud-corner-bl {
-  bottom: -1px;
-  left: -1px;
-  border-bottom: 2px solid #2DE2E6;
-  border-left: 2px solid #2DE2E6;
+  opacity: 0.03;
+  background-image:
+    radial-gradient(circle at 20% 30%, currentColor 0 1px, transparent 1px),
+    radial-gradient(circle at 80% 70%, currentColor 0 1px, transparent 1px);
+  background-size: 28px 28px, 34px 34px;
 }
 
-.status-dot {
-  box-shadow: 0 0 0 3px rgba(52,245,160,0.15), 0 0 12px rgba(52,245,160,0.7);
+.gradient-text {
+  background: linear-gradient(
+    90deg,
+    rgb(var(--primary)),
+    rgb(var(--accent))
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.pill {
+  border: 1px solid rgb(var(--border));
+  background: rgb(var(--surface) / 0.7);
+  backdrop-filter: blur(12px);
+}
+
+.focus-ring:focus-visible {
+  outline: 2px solid rgb(var(--primary));
+  outline-offset: 3px;
+}
+
+.theme-transition,
+.theme-transition *,
+.theme-transition *::before,
+.theme-transition *::after {
+  transition:
+    background-color 220ms ease,
+    border-color 220ms ease,
+    color 220ms ease,
+    box-shadow 220ms ease,
+    fill 220ms ease,
+    stroke 220ms ease !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
   }
-}
-
-.focus-ring:focus-visible {
-  outline: 2px solid #2DE2E6;
-  outline-offset: 3px;
 }

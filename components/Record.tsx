@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { SectionHeading } from "./Projects";
+import { SectionHeader } from "./Projects";
 
 const roles = [
   {
@@ -9,9 +9,9 @@ const roles = [
     title: "IT Specialist",
     org: "People's Multi-Purpose Cooperative",
     bullets: [
-      "Built and maintain the cooperative's official website",
-      "Developed internal systems with Laravel, Tailwind CSS, and React",
-      "IT support across satellite and main office locations",
+      "Built and maintain the cooperative's official website.",
+      "Developed internal systems with Laravel, React, and Tailwind CSS.",
+      "Provide IT support across main and satellite office locations.",
     ],
   },
   {
@@ -19,8 +19,8 @@ const roles = [
     title: "Administrative Officer",
     org: "People's Multi-Purpose Cooperative",
     bullets: [
-      "Draft cooperative policies, memorandums, and meeting minutes",
-      "Monitor monthly share capital contributions and membership records",
+      "Draft policies, memorandums, and meeting documentation.",
+      "Monitor share capital contributions and membership records.",
     ],
   },
   {
@@ -28,95 +28,95 @@ const roles = [
     title: "Board Secretary",
     org: "People's Multi-Purpose Cooperative",
     bullets: [
-      "Transcribe minutes of monthly Board meetings",
-      "Draft official Board Resolutions and Secretary Certificates",
+      "Prepare Board meeting minutes and official resolutions.",
+      "Draft Secretary Certificates and governance documentation.",
     ],
   },
 ];
 
+const profile = [
+  ["Education", "BS Computer Science, Business Analytics"],
+  ["School", "Isabela State University"],
+  ["Location", "Cauayan City, Isabela, PH"],
+  ["Certification", "NC II — Computer System Servicing"],
+];
+
 export default function Record() {
   return (
-    <section id="record" className="relative bg-panel/30 border-y border-edge">
-      <div className="absolute inset-0 grid-bg opacity-40 pointer-events-none" />
-      <div className="relative max-w-6xl mx-auto px-6 sm:px-10 py-24">
-        <SectionHeading eyebrow="Record" title="Runtime log" />
+    <section
+      id="experience"
+      className="border-y border-border bg-surface2/35"
+    >
+      <div className="mx-auto max-w-6xl px-4 py-20 sm:px-8 sm:py-28">
+        <SectionHeader
+          eyebrow="Experience"
+          title="Technical execution meets operations"
+          copy="My work sits between software development, IT support, administration, and governance—giving me a practical view of how systems are actually used."
+        />
 
-        <div className="mt-12 grid lg:grid-cols-[1fr_1.3fr] gap-10">
-          {/* Profile panel */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
+        <div className="mt-12 grid gap-6 lg:grid-cols-[0.85fr_1.15fr]">
+          <motion.aside
+            initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.5 }}
-            className="hud-frame relative rounded-2xl border border-edge bg-panel/60 backdrop-blur-sm p-8 h-fit"
+            viewport={{ once: true }}
+            className="card h-fit rounded-[1.75rem] p-6 sm:p-7"
           >
-            <span className="hud-corner-tr" />
-            <span className="hud-corner-bl" />
-            <p className="font-mono text-[11px] uppercase tracking-[0.3em] text-cyan mb-4">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-muted">
               Profile
             </p>
-            <h3 className="font-display text-2xl font-semibold mb-6 text-text">
-              Jeffrae A. Sapla
-            </h3>
-            <dl className="space-y-4 font-mono text-sm">
-              <Row label="Education" value="BS Computer Science, Business Analytics — Isabela State University" />
-              <Row label="Location" value="Cauayan City, Isabela, PH" />
-              <Row label="Certification" value="NC II — Computer System Servicing" />
-              <Row label="Languages" value="Tagalog, Ilocano, English" />
-            </dl>
-            <p className="mt-6 text-muted leading-relaxed text-sm">
-              I apply IT and administrative-management experience to support
-              efficient operations and build software that holds up under
-              real financial and organizational scrutiny.
-            </p>
-          </motion.div>
 
-          {/* Timeline */}
-          <div className="space-y-0">
-            {roles.map((r, i) => (
-              <motion.div
-                key={r.title}
-                initial={{ opacity: 0, x: 20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, margin: "-60px" }}
-                transition={{ duration: 0.5, delay: i * 0.08 }}
-                className="border-b border-edge py-7 grid sm:grid-cols-[10rem_1fr] gap-3"
-              >
-                <p className="font-mono text-xs uppercase tracking-wide text-cyan">
-                  {r.period}
-                </p>
-                <div>
-                  <h4 className="font-display text-xl sm:text-2xl font-semibold text-text">
-                    {r.title}{" "}
-                    <span className="text-muted font-body text-base sm:text-lg font-normal">
-                      — {r.org}
-                    </span>
-                  </h4>
-                  <ul className="mt-3 space-y-1.5 text-muted text-sm leading-relaxed">
-                    {r.bullets.map((b) => (
-                      <li key={b} className="flex gap-2">
-                        <span className="text-mint">▸</span>
-                        {b}
-                      </li>
-                    ))}
-                  </ul>
+            <div className="mt-5 space-y-4">
+              {profile.map(([label, value]) => (
+                <div
+                  key={label}
+                  className="border-b border-border pb-4 last:border-none last:pb-0"
+                >
+                  <p className="text-xs text-muted">{label}</p>
+                  <p className="mt-1 text-sm font-medium">{value}</p>
                 </div>
-              </motion.div>
+              ))}
+            </div>
+          </motion.aside>
+
+          <div className="space-y-4">
+            {roles.map((role, index) => (
+              <motion.article
+                key={role.title}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: index * 0.06 }}
+                className="card rounded-[1.75rem] p-6 sm:p-7"
+              >
+                <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
+                  <div>
+                    <p className="text-xs font-medium text-primary">
+                      {role.period}
+                    </p>
+                    <h3 className="mt-2 font-display text-2xl font-semibold tracking-[-0.02em]">
+                      {role.title}
+                    </h3>
+                    <p className="mt-1 text-sm text-muted">{role.org}</p>
+                  </div>
+
+                  <span className="inline-flex w-fit rounded-full border border-border px-2.5 py-1 text-[11px] text-muted">
+                    0{index + 1}
+                  </span>
+                </div>
+
+                <ul className="mt-5 space-y-2 text-sm leading-6 text-muted">
+                  {role.bullets.map((bullet) => (
+                    <li key={bullet} className="flex gap-2">
+                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
+                      <span>{bullet}</span>
+                    </li>
+                  ))}
+                </ul>
+              </motion.article>
             ))}
           </div>
         </div>
       </div>
     </section>
-  );
-}
-
-function Row({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="flex justify-between gap-4 border-b border-edge pb-2">
-      <dt className="text-muted uppercase text-xs tracking-wide shrink-0">
-        {label}
-      </dt>
-      <dd className="text-text/90 text-right text-xs sm:text-sm">{value}</dd>
-    </div>
   );
 }

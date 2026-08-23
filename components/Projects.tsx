@@ -2,100 +2,98 @@
 
 import { motion } from "framer-motion";
 
-type Entry = {
-  no: string;
-  name: string;
-  desc: string;
-  tags: string[];
-  status: "IN PROD" | "LIVE" | "PERSONAL";
-  href: string;
-};
-
-const entries: Entry[] = [
+const projects = [
   {
-    no: "01",
-    name: "Peoples Information System",
-    desc: "Full-stack cooperative management platform — automated accounting, loan management, member portals, and PayMongo-integrated payments.",
+    number: "01",
+    title: "Peoples Information System",
+    description:
+      "A cooperative management platform covering accounting, loans, member portals, and digital payment workflows.",
     tags: ["Laravel", "React", "Inertia.js", "PayMongo"],
-    status: "IN PROD",
     href: "https://github.com/aokisan0924/peoples-information-system",
+    featured: true,
   },
   {
-    no: "02",
-    name: "PMPC Management System",
-    desc: "Full-stack HRIS built for People's Multi-Purpose Cooperative — daily time records, payroll, payslips, analytics, and real-time notifications.",
+    number: "02",
+    title: "PMPC Management System",
+    description:
+      "An HRIS for attendance, payroll, payslips, analytics, and internal notifications.",
     tags: ["Laravel", "React", "Inertia.js"],
-    status: "IN PROD",
     href: "https://github.com/aokisan0924/pmpc-mngnt-system",
   },
   {
-    no: "03",
-    name: "Peoples Coop IMS",
-    desc: "Multi-branch POS & inventory system for a cooperative store — FIFO costing, offline-capable checkout, GCash integration, and full P&L reporting.",
-    tags: ["Laravel", "Inertia.js", "TypeScript"],
-    status: "IN PROD",
+    number: "03",
+    title: "Peoples Coop IMS",
+    description:
+      "Multi-branch POS and inventory with FIFO costing, offline-capable checkout, GCash, and P&L reporting.",
+    tags: ["Laravel", "TypeScript", "Inertia.js"],
     href: "https://github.com/aokisan0924/peoples-coop-ims",
   },
   {
-    no: "04",
-    name: "LarsBible",
-    desc: "A Bible web application for exploring scripture through a fast, modern interface — a personal project built outside the day job.",
+    number: "04",
+    title: "LarsBible",
+    description:
+      "A focused Bible web application for exploring scripture through a clean, fast interface.",
     tags: ["Laravel", "React", "Inertia.js"],
-    status: "PERSONAL",
     href: "https://github.com/aokisan0924/larsbible",
   },
 ];
 
-const statusColor: Record<Entry["status"], string> = {
-  "IN PROD": "text-mint border-mint/40 bg-mint/5",
-  LIVE: "text-mint border-mint/40 bg-mint/5",
-  PERSONAL: "text-violet border-violet/40 bg-violet/5",
-};
-
 export default function Projects() {
   return (
-    <section id="entries" className="max-w-6xl mx-auto px-6 sm:px-10 py-24">
-      <SectionHeading eyebrow="Systems" title="Deployed & running" />
+    <section id="projects" className="mx-auto max-w-6xl px-4 py-20 sm:px-8 sm:py-28">
+      <SectionHeader
+        eyebrow="Selected work"
+        title="Systems built for real use"
+        copy="A selection of production and personal projects focused on reliability, operations, and business workflows."
+      />
 
-      <div className="mt-12 grid sm:grid-cols-2 gap-5">
-        {entries.map((entry, i) => (
+      <div className="mt-10 grid gap-5 md:grid-cols-2">
+        {projects.map((project, index) => (
           <motion.a
-            key={entry.no}
-            href={entry.href}
+            key={project.title}
+            href={project.href}
             target="_blank"
             rel="noopener noreferrer"
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.5, delay: i * 0.06 }}
-            whileHover={{ y: -4 }}
-            className="hud-frame group relative rounded-xl border border-edge bg-panel/50 backdrop-blur-sm p-6 hover:border-cyan/50 hover:shadow-glow transition-all focus-ring"
+            viewport={{ once: true, margin: "-70px" }}
+            transition={{ duration: 0.45, delay: index * 0.06 }}
+            className={`group card rounded-[1.75rem] p-6 transition duration-300 hover:-translate-y-1 hover:border-primary/35 ${
+              project.featured ? "md:col-span-2 md:p-8" : ""
+            }`}
           >
-            <span className="hud-corner-tr" />
-            <span className="hud-corner-bl" />
-
-            <div className="flex items-start justify-between gap-3">
-              <span className="font-mono text-xs text-cyan">{entry.no}</span>
-              <span
-                className={`font-mono text-[10px] uppercase tracking-[0.15em] border rounded-full px-2.5 py-1 whitespace-nowrap ${statusColor[entry.status]}`}
-              >
-                {entry.status}
+            <div className="flex items-center justify-between gap-4">
+              <span className="font-mono text-xs text-muted">
+                PROJECT {project.number}
+              </span>
+              <span className="rounded-full border border-border px-2.5 py-1 text-[11px] font-medium text-muted">
+                View repo ↗
               </span>
             </div>
 
-            <h3 className="mt-4 font-display text-xl sm:text-2xl font-semibold group-hover:text-cyan transition-colors">
-              {entry.name}
+            <h3
+              className={`mt-8 font-display font-semibold tracking-[-0.02em] transition group-hover:text-primary ${
+                project.featured ? "text-3xl sm:text-4xl" : "text-2xl"
+              }`}
+            >
+              {project.title}
             </h3>
-            <p className="mt-2 text-muted leading-relaxed text-sm">
-              {entry.desc}
+
+            <p
+              className={`mt-3 max-w-2xl leading-7 text-muted ${
+                project.featured ? "text-base sm:text-lg" : "text-sm"
+              }`}
+            >
+              {project.description}
             </p>
-            <div className="mt-4 flex flex-wrap gap-2 font-mono text-[10px] uppercase tracking-wide">
-              {entry.tags.map((t) => (
+
+            <div className="mt-6 flex flex-wrap gap-2">
+              {project.tags.map((tag) => (
                 <span
-                  key={t}
-                  className="border border-edge rounded-full px-2.5 py-1 text-muted"
+                  key={tag}
+                  className="rounded-full bg-surface2 px-3 py-1.5 text-xs font-medium text-muted"
                 >
-                  {t}
+                  {tag}
                 </span>
               ))}
             </div>
@@ -106,23 +104,26 @@ export default function Projects() {
   );
 }
 
-export function SectionHeading({
+export function SectionHeader({
   eyebrow,
   title,
+  copy,
 }: {
   eyebrow: string;
   title: string;
+  copy?: string;
 }) {
   return (
-    <div className="flex items-end justify-between gap-6 flex-wrap">
-      <div>
-        <p className="font-mono text-xs uppercase tracking-[0.3em] text-cyan mb-3">
-          {eyebrow}
+    <div className="max-w-3xl">
+      <p className="text-sm font-semibold text-primary">{eyebrow}</p>
+      <h2 className="mt-3 font-display text-3xl font-bold tracking-[-0.03em] sm:text-5xl">
+        {title}
+      </h2>
+      {copy && (
+        <p className="mt-4 max-w-2xl text-sm leading-7 text-muted sm:text-base">
+          {copy}
         </p>
-        <h2 className="font-display text-4xl sm:text-5xl font-bold text-text">
-          {title}
-        </h2>
-      </div>
+      )}
     </div>
   );
 }
