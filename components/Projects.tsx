@@ -1,10 +1,11 @@
 "use client";
 
 import { motion } from "framer-motion";
+import FeaturedProject from "./FeaturedProject";
 
 const projects = [
   {
-    number: "01",
+    number: "02",
     title: "Peoples Information System",
     description:
       "A cooperative management platform covering accounting, loans, member portals, and digital payment workflows.",
@@ -13,7 +14,7 @@ const projects = [
     featured: true,
   },
   {
-    number: "02",
+    number: "03",
     title: "PMPC Management System",
     description:
       "An HRIS for attendance, payroll, payslips, analytics, and internal notifications.",
@@ -21,7 +22,7 @@ const projects = [
     href: "https://github.com/aokisan0924/pmpc-mngnt-system",
   },
   {
-    number: "03",
+    number: "04",
     title: "Peoples Coop IMS",
     description:
       "Multi-branch POS and inventory with FIFO costing, offline-capable checkout, GCash, and P&L reporting.",
@@ -29,7 +30,7 @@ const projects = [
     href: "https://github.com/aokisan0924/peoples-coop-ims",
   },
   {
-    number: "04",
+    number: "05",
     title: "LarsBible",
     description:
       "A focused Bible web application for exploring scripture through a clean, fast interface.",
@@ -47,7 +48,9 @@ export default function Projects() {
         copy="A selection of production and personal projects focused on reliability, operations, and business workflows."
       />
 
-      <div className="mt-10 grid gap-5 md:grid-cols-2">
+      <FeaturedProject />
+
+      <div className="mt-5 grid gap-5 md:grid-cols-2">
         {projects.map((project, index) => (
           <motion.a
             key={project.title}
