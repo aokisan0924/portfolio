@@ -71,6 +71,10 @@ export default function Projects() {
         <h3 className="mt-3 font-display text-3xl font-semibold tracking-tight">
           Red Edge Property Institute (REPI)
         </h3>
+        <a href="https://rededgepi.com.au/" target="_blank" rel="noopener noreferrer"
+          className="focus-ring mt-3 inline-block text-sm font-semibold text-primary hover:underline">
+          Visit REPI website ↗
+        </a>
         <p className="mt-3 max-w-3xl leading-7 text-muted">
           An integrated education platform designed around student administration, online presence and learning delivery.
         </p>
