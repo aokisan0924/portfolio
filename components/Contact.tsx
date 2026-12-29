@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 
 const links = [
+  { label: "Habi Weave", value: "habiweave.com", href: "https://habiweave.com" },
   {
     label: "Email",
     value: "jeffraesapla24@gmail.com",
@@ -41,8 +42,8 @@ export default function Contact() {
               </h2>
 
               <p className="mt-5 max-w-xl text-sm leading-7 text-bg/70 sm:text-base">
-                I&apos;m open to full-stack roles, freelance builds, and
-                business systems that need careful implementation.
+                I&apos;m open to full-time software development, IT systems support,
+                business and data analysis, and operations roles, as well as selected client projects.
               </p>
 
               <div className="mt-7 flex flex-col gap-3 sm:flex-row">

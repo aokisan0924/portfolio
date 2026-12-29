@@ -14,11 +14,11 @@ const stack = [
   },
   {
     title: "Integrations",
-    items: ["PayMongo", "GCash", "Realtime notifications"],
+    items: ["PayMongo", "GCash", "Xero", "Email workflows", "Realtime notifications"],
   },
   {
     title: "Tooling",
-    items: ["Git", "GitHub", "Vercel", "Offline-first UX"],
+    items: ["Git", "GitHub Actions", "Vercel", "VPS deployment", "Vite", "PHPUnit / Pest"],
   },
   {
     title: "AI-assisted development",

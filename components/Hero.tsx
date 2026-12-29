@@ -4,9 +4,9 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 
 const stats = [
-  ["4+", "Systems shipped"],
-  ["3", "Production systems"],
-  ["24/7", "Reliability mindset"],
+  ["3+", "Years of IT experience"],
+  ["Live", "Australian client projects"],
+  ["Full-stack", "Business systems"],
 ];
 
 export default function Hero() {
@@ -24,7 +24,7 @@ export default function Hero() {
             className="mb-6 inline-flex items-center gap-2 rounded-full border border-border bg-surface/70 px-3 py-1.5 text-xs font-medium text-muted backdrop-blur"
           >
             <span className="h-2 w-2 rounded-full bg-success" />
-            Available for select opportunities
+            Open to full-time IT and development roles
           </motion.div>
 
           <motion.h1
@@ -44,9 +44,9 @@ export default function Hero() {
             transition={{ duration: 0.55, delay: 0.12 }}
             className="mt-6 max-w-2xl text-base leading-7 text-muted sm:text-lg"
           >
-            Full-stack developer focused on business-critical platforms,
-            internal tools, payroll, inventory, member portals, and workflows
-            built with Laravel, React, Inertia.js, and MySQL.
+            Full-stack developer and IT specialist building and supporting
+            production platforms for education, payroll, cooperative finance,
+            inventory, and business operations.
           </motion.p>
 
           <motion.div
@@ -113,7 +113,7 @@ export default function Hero() {
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/45 via-black/5 to-transparent p-5 pt-20 text-white">
                 <p className="text-sm font-medium">Jeffrae A. Sapla</p>
                 <p className="mt-1 text-xs text-white/75">
-                  Full-stack Web Developer · Cauayan City, Isabela
+                  Full-stack Developer · Philippines
                 </p>
               </div>
             </div>
