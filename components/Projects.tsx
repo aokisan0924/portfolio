@@ -73,7 +73,8 @@ export default function Projects() {
         </h3>
         <a href="https://rededgepi.com.au/" target="_blank" rel="noopener noreferrer"
           className="focus-ring mt-3 inline-block text-sm font-semibold text-primary hover:underline">
-          Visit REPI website ↗
+          Visit REPI website <span aria-hidden="true">↗</span>
+          <span className="sr-only"> (opens in a new tab)</span>
         </a>
         <p className="mt-3 max-w-3xl leading-7 text-muted">
           An integrated education platform designed around student administration, online presence and learning delivery.
