@@ -5,31 +5,41 @@ import { SectionHeader } from "./Projects";
 
 const roles = [
   {
-    period: "Oct 2023 — Present",
+    period: "2026 — Present",
+    title: "Independent Software Developer",
+    org: "Habi Weave · Client projects",
+    bullets: [
+      "Developed and delivered the BLIR HRMS for an Australian remote-staffing company.",
+      "Delivered the Red Edge Property Institute (REPI) website and Student Management System; both are live. Developing its Learning Management System.",
+      "Built Habi Weave and am developing Habi Payroll, including company and employee records, attendance, leave and loans.",
+    ],
+  },
+  {
+    period: "Oct 2023 — Sep 2026",
     title: "IT Specialist",
     org: "People's Multi-Purpose Cooperative",
     bullets: [
-      "Built and maintain the cooperative's official website.",
+      "Built and maintained the cooperative's official website.",
       "Developed internal systems with Laravel, React, and Tailwind CSS.",
-      "Provide IT support across main and satellite office locations.",
+      "Provided IT support across main and satellite office locations.",
     ],
   },
   {
-    period: "Oct 2024 — Present",
+    period: "Oct 2024 — Sep 2026",
     title: "Administrative Officer",
     org: "People's Multi-Purpose Cooperative",
     bullets: [
-      "Draft policies, memorandums, and meeting documentation.",
-      "Monitor share capital contributions and membership records.",
+      "Drafted policies, memorandums, and meeting documentation.",
+      "Monitored share capital contributions and membership records.",
     ],
   },
   {
-    period: "Oct 2024 — Present",
+    period: "Oct 2024 — Sep 2026",
     title: "Board Secretary",
     org: "People's Multi-Purpose Cooperative",
     bullets: [
-      "Prepare Board meeting minutes and official resolutions.",
-      "Draft Secretary Certificates and governance documentation.",
+      "Prepared Board meeting minutes and official resolutions.",
+      "Drafted Secretary Certificates and governance documentation.",
     ],
   },
 ];
@@ -37,7 +47,7 @@ const roles = [
 const profile = [
   ["Education", "BS Computer Science, Business Analytics"],
   ["School", "Isabela State University"],
-  ["Location", "Cauayan City, Isabela, PH"],
+  ["Location", "Philippines · Open to Makati, BGC and Ortigas"],
   ["Certification", "NC II — Computer System Servicing"],
 ];
 
